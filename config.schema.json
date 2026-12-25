@@ -1,0 +1,28 @@
+{
+  "pluginAlias": "AtombergPurifier",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Purifiers are found automatically from their Wi-Fi broadcasts. No account or API key is needed, but Homebridge must be able to receive broadcasts from the purifier's network.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "title": "Name", "type": "string", "default": "Atomberg Purifier", "required": true },
+      "pollInterval": { "title": "Poll interval (seconds)", "type": "integer", "default": 300, "minimum": 30, "maximum": 3600 },
+      "replaceThreshold": { "title": "Replace filter alert at (%)", "description": "The Replace Filter sensor opens when any part's estimated life is at or below this.", "type": "integer", "default": 10, "minimum": 0, "maximum": 100 },
+      "filterTiles": { "title": "Show filter life in Apple Home", "description": "Apple Home may not show filter services. This adds one humidity sensor per filter, where % is the remaining life.", "type": "boolean", "default": false },
+      "devices": {
+        "title": "Purifiers (optional)",
+        "description": "Only needed to set a name or a fixed address.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "title": "Device ID (Wi-Fi MAC address)", "type": "string", "required": true, "pattern": "^([0-9a-fA-F]{2}[:-]?){5}[0-9a-fA-F]{2}$" },
+            "name": { "title": "Name", "type": "string" },
+            "ip": { "title": "IP address", "type": "string", "format": "ipv4" }
+          }
+        }
+      }
+    }
+  }
+}

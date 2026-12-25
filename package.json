@@ -1,0 +1,22 @@
+{
+  "name": "homebridge-atomberg-purifier",
+  "displayName": "Homebridge Atomberg Purifier",
+  "version": "0.1.0",
+  "description": "Local, read-only Homebridge plugin for Atomberg Intellon water purifiers: TDS, filter life and replacement alerts. No account or cloud.",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "author": "aashishvanand",
+  "homepage": "https://github.com/aashishvanand/homebridge-atomberg-purifier#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/aashishvanand/homebridge-atomberg-purifier.git" },
+  "bugs": { "url": "https://github.com/aashishvanand/homebridge-atomberg-purifier/issues" },
+  "keywords": ["homebridge-plugin", "homebridge", "homekit", "atomberg", "intellon", "water-purifier", "tds"],
+  "engines": { "node": "^22.20.0 || ^24 || ^26", "homebridge": "^1.8.0 || ^2.0.0" },
+  "files": ["dist", "config.schema.json", "NOTICE"],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "@types/node": "^26.6.0", "homebridge": "^2.6.0", "typescript": "^7.1.0" }
+}
