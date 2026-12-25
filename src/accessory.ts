@@ -1,4 +1,5 @@
 import type { API, Characteristic, CharacteristicValue, PlatformAccessory, Service, WithUUID } from 'homebridge';
+import { dailyAverage, record, restore } from './history.js';
 import { FILTERS, type PurifierState } from './protocol.js';
 
 type CharacteristicType = WithUUID<new () => Characteristic>;
@@ -31,11 +32,15 @@ function extraCharacteristics(api: API) {
     lifetimeWater: make('Lifetime Water', '6E0B1A02-7C3E-4B52-9D0E-A7B1C5D2E301', 'L'),
     waterSaved: make('Water Saved', '6E0B1A03-7C3E-4B52-9D0E-A7B1C5D2E301', 'L'),
     tankLevel: make('Tank Level', '6E0B1A04-7C3E-4B52-9D0E-A7B1C5D2E301', 'L'),
+    runtime: make('Runtime', '6E0B1A05-7C3E-4B52-9D0E-A7B1C5D2E301', 'h'),
+    dailyAverage: make('Daily Average', '6E0B1A06-7C3E-4B52-9D0E-A7B1C5D2E301', 'L'),
   };
 }
 
 export class PurifierAccessory {
   private state?: PurifierState;
+  private average?: number;
+  private showAverage?: () => void;
   private readonly bindings: { service: Service; type: CharacteristicType; get: Getter }[] = [];
   private readonly sensors: Service[] = [];
 
@@ -70,6 +75,9 @@ export class PurifierAccessory {
     this.bind(replace, extra.lifetimeWater, s => s.lifetimeWater);
     this.bind(replace, extra.waterSaved, s => s.waterSaved);
     this.bind(replace, extra.tankLevel, s => s.tankLevel);
+    this.bind(replace, extra.runtime, s => s.runtime);
+    // Added once there is a full day of data, so it never shows as an error or a false zero.
+    this.showAverage = () => this.bind(replace, extra.dailyAverage, () => this.average);
 
     for (const { key, name } of FILTERS) {
       const filter = this.service(S.FilterMaintenance, name, `filter-${key}`);
@@ -87,9 +95,10 @@ export class PurifierAccessory {
     }
   }
 
-  update(state: PurifierState): void {
+  update(state: PurifierState, now = Date.now()): void {
     const { Characteristic: C, Service: S } = this.api.hap;
     this.state = state;
+    this.updateAverage(state.lifetimeWater, now);
     if (/\d/.test(state.firmware)) {
       this.accessory.getService(S.AccessoryInformation)!.updateCharacteristic(C.FirmwareRevision, state.firmware);
     }
@@ -100,6 +109,24 @@ export class PurifierAccessory {
       }
     }
     this.setActive(true);
+  }
+
+  private updateAverage(litres: number | undefined, now: number): void {
+    if (litres === undefined) {
+      return;
+    }
+    const { context } = this.accessory;
+    const stored = restore(context.water);
+    const samples = record(stored, litres, now);
+    if (samples !== stored) {
+      context.water = samples;
+      this.api.updatePlatformAccessories([this.accessory]);
+    }
+    this.average = dailyAverage(samples, litres, now);
+    if (this.average !== undefined) {
+      this.showAverage?.();
+      this.showAverage = undefined;
+    }
   }
 
   setUnavailable(): void {

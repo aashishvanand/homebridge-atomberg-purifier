@@ -9,7 +9,7 @@ test('decodes a full status', () => {
   assert.equal(message.id, ID);
   assert.deepEqual(message.state, {
     firmware: '87', mode: 'Adaptive', inputTds: 1000.4, outputTds: 80.6,
-    lifetimeWater: 2500, waterSaved: 6600, tankLevel: 8,
+    lifetimeWater: 2500, waterSaved: 6600, tankLevel: 8, runtime: 600,
     filters: { pre: 80, sediment: 80, carbon: 80, ro: 80, uf: 90, uv: 90, pump: 90, alkaliser: 80 },
   });
 });

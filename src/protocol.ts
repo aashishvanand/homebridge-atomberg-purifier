@@ -36,6 +36,8 @@ export interface PurifierState {
   lifetimeWater?: number;
   waterSaved?: number;
   tankLevel?: number;
+  /** Hours. The Atomberg app calls this Runtime; it is the UV lamp counter. */
+  runtime?: number;
   filters: Partial<Record<FilterKey, number>>;
 }
 
@@ -102,6 +104,7 @@ function parseFields(fields: string[]): PurifierState {
   const prefiltered = early ? (ro === undefined || uf === undefined ? undefined : 2 * ro + uf) : scaled;
   const membrane = scaled === undefined ? undefined : early ? ro : litres(44);
   const mode = num(17);
+  const uvSeconds = num(26);
 
   return {
     firmware: fields[4] ?? '',
@@ -111,13 +114,14 @@ function parseFields(fields: string[]): PurifierState {
     lifetimeWater: litres(19),
     waterSaved: ro === undefined || uf === undefined ? undefined : ro * 1.5 + uf * 3,
     tankLevel: litres(29),
+    runtime: uvSeconds === undefined ? undefined : uvSeconds / 3600,
     filters: {
       pre: left(prefiltered, 25_000),
       sediment: left(prefiltered, 25_000),
       carbon: left(prefiltered, 25_000),
       ro: left(membrane, 12_500),
       uf: left(uf, 12_000),
-      uv: left(num(26), 6_000 * 3600),
+      uv: left(uvSeconds, 6_000 * 3600),
       pump: left(num(27), 2_000 * 3600),
       alkaliser: left(litres(19), 12_500),
     },

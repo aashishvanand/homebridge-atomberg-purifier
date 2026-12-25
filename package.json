@@ -1,7 +1,7 @@
 {
   "name": "homebridge-atomberg-purifier",
   "displayName": "Homebridge Atomberg Purifier",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local, read-only Homebridge plugin for Atomberg Intellon water purifiers: TDS, filter life and replacement alerts. No account or cloud.",
   "type": "module",
   "main": "dist/index.js",

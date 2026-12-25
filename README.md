@@ -13,7 +13,9 @@ This is an unofficial community project, not affiliated with Atomberg.
 | Input and output TDS | Light sensor, where **1 lux = 1 mg/L** (HomeKit has no TDS type) | Yes |
 | Replace Filter | Contact sensor, **open** when any part is at or below the threshold | Yes, with notifications |
 | Life of 8 parts: pre-filter, sediment, pre-carbon, RO, UF, UV lamp, pump, alkaliser | Filter maintenance | May not be shown; use Eve or Controller, or turn on `filterTiles` |
-| Mode, lifetime water, water saved, tank level | Custom characteristics on Replace Filter | No; use Eve or Controller |
+| Mode, lifetime water, water saved, daily average, runtime, tank level | Custom characteristics on Replace Filter | No; use Eve or Controller |
+
+Daily average is the lifetime water count averaged over the last 7 days. The plugin works it out itself, so it appears after the first full day and may differ slightly from the Atomberg app. Water saved is Atomberg's estimate, not a measurement.
 
 Filter life is an estimate from the purifier's own counters. It assumes every part is original, so it is wrong for a part that has been replaced. None of these readings tell you whether water is safe to drink.
 
