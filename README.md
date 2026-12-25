@@ -27,10 +27,10 @@ Filter life is an estimate from the purifier's own counters. It assumes every pa
 
 ## Install
 
-Not on npm yet. On the Homebridge machine, in the Homebridge storage folder (usually `/var/lib/homebridge`):
+In the Homebridge UI, open **Plugins**, search for `homebridge-atomberg-purifier` and install it. Or from a shell, in the Homebridge storage folder:
 
 ```sh
-npm install https://github.com/aashishvanand/homebridge-atomberg-purifier/releases/download/v0.1.0/homebridge-atomberg-purifier-0.1.0.tgz
+npm install homebridge-atomberg-purifier
 ```
 
 ## Configure
@@ -63,3 +63,8 @@ The protocol work is by [ha-atomberg-water-purifier-local](https://github.com/dt
 npm ci
 npm test
 ```
+
+### Releasing
+
+1. On `main`, bump the version (`npm version <x.y.z> --no-git-tag-version`) and add a `CHANGELOG.md` entry.
+2. Merge `main` into `release` and push. GitHub Actions tests, publishes to npm and creates the GitHub release.
